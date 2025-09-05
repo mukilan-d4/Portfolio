@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukilan - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Arizonia&family=Fugaz+One&family=Kavoon&family=Rammetto+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        html {
+    scroll-behavior: smooth;
+}
+
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .list ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .list ul li {
+            color: rgb(82, 101, 185);
+            font-family: "Rammetto One", sans-serif;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .list ul li:hover, .list ul li.active {
+            background-color: rgb(82, 101, 185);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Page container */
+        .page-container {
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+        /* Home Page */
+        #home {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid orange;
+            box-shadow: 0 0 25px rgba(255, 165, 0, 0.5);
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-family: "Arizonia", cursive;
+            font-size: 4rem;
+            color: orange;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h2 {
+            font-family: "Kavoon", serif;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #00c3ff, #ff0077, #ff00d4, #1900ff, #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: colorChange 8s linear infinite;
+        }
+
+        .about-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, #0000ff, #800080) 1;
+            text-align: left;
+        }
+
+        .about-box h2 {
+            color: rgb(82, 101, 185);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .about-box p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgb(226, 72, 98);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid rgb(82, 101, 185);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-btn:hover {
+            transform: scale(1.2);
+            background: rgb(82, 101, 185);
+            color: white;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .cta-btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            font-family: "Kavoon", serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn.primary {
+            background: rgb(226, 72, 98);
+            color: white;
+        }
+
+        .cta-btn.secondary {
+            background: white;
+            color: rgb(82, 101, 185);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Skills Page */
+        #skills {
+            padding: 60px 5%;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: rgb(82, 101, 185);
+            font-family: "Arizonia", cursive;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-category {
+            background: #f5f5f5;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+        }
+
+        .skill-category h3 {
+            color: orange;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid orange;
+            padding-bottom: 10px;
+        }
+
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, rgb(82, 101, 185), orange);
+            border-radius: 10px;
+        }
+
+        /* Projects Page */
+        #projects {
+            padding: 60px 5%;
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            color: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            color: orange;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .project-info p {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tech-tag {
+            background: rgba(255, 165, 0, 0.2);
+            color: orange;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .project-link {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgb(82, 101, 185);
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: orange;
+            transform: scale(1.05);
+        }
+
+        /* Contact Page */
+        #contact {
+            padding: 60px 5%;
+            background: white;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            justify-content: center;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h3 {
+            color: rgb(82, 101, 185);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgb(82, 101, 185);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgb(82, 101, 185);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: rgb(82, 101, 185);
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: orange;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-family: "Kavoon", serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: rgb(82, 101, 185);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Animations */
+        @keyframes colorChange {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav {
+                padding: 15px;
+            }
+            
+            .list ul {
+                gap: 15px;
+            }
+            
+            .list ul li {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+            }
+            
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-text h2 {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .skills-container,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-text h2 {
+                font-size: 1.2rem;
+            }
+            
+            .profile-img {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .list ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="nav">
+        <div class="list">
+            <ul>
+                <li class="active" data-page="home">Home</li>
+                <li data-page="skills">Skills</li>
+                <li data-page="projects">Projects</li>
+                <li data-page="contact">Contact</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home" class="page-container active">
+        <div class="hero-content fade-in">
+            <img src="C:\Users\mukil\Downloads\screenshots\images.png" alt="Mukilan" class="profile-img">
+            <div class="hero-text">
+                <h1>I'm Mukilan</h1>
+                <h2>Python Full Stack Developer</h2>
+                <div class="social-links">
+                    <div class="social-btn">
+                         <a href="https://github.com/mukilan-d4" target="_blank" rel="noopener noreferrer">
+                         <i class="fab fa-github"></i>
+                            </a>
+                     </div>
+
+                    
+                </div>
+                <div class="about-box">
+                    <h2>About Me</h2>
+                    <p>I'm a developer who speaks both the language of code and the language of data. My toolkit includes Python, JavaScript, SQL, and the creativity to make them work together. I design apps that are as functional under the hood as they are smooth on the surface.</p>
+                </div>
+                <div class="cta-buttons">
+                    <button class="cta-btn primary">View Projects</button>
+                     <a href="C:\Users\mukil\Downloads\Mukilan M (1) (1).pdf" download class="cta-btn secondary">
+        Download CV
+    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills Page -->
+    <div id="skills" class="page-container">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-container">
+            <div class="skill-category fade-in">
+                <h3>Frontend Development</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>HTML/CSS</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>JavaScript</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>React</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 80%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Bootstrap</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-category fade-in">
+                <h3>Backend Development</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Python</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Django</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Flask</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                </div>
+                
+            </div>
+
+            <div class="skill-category fade-in">
+                <h3>Database & Tools</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>MySQL</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+               
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Git</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" style="width: 85%"></div>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Page -->
+<div id="projects" class="page-container">
+    <h2 class="section-title">My Projects</h2>
+    <div class="projects-grid">
+        <div class="project-card fade-in">
+            <img src="C:\Users\mukil\Downloads\screenshots\Screenshot (9).png" alt="Ecommerce Project" class="project-img">
+            <div class="project-info">
+                <h3>Django Ecommerce</h3>
+                <p>This is a mini ecommerce web application built using Django that allows users to browse products, add them to a cart, and place orders.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Django</span>
+                    <span class="tech-tag">MySQL</span>
+                </div>
+                <a href="https://github.com/mukilan-d4/django-mini-ecommerce" class="project-link">View Project</a>
+            </div>
+        </div>
+
+        <div class="project-card fade-in">
+            <img src="C:\Users\mukil\Downloads\screenshots\Screenshot (10).png" alt="AI Project" class="project-img">
+            <div class="project-info">
+                <h3>Mini Ecommerce UI</h3>
+                <p>A responsive ecommerce shopping template built with HTML, CSS, and Bootstrap. It includes product listings, category sections, shopping cart design, and a modern UI. The template is fully responsive, easy to customize, and ideal for small online store frontends.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">Bootstrap</span>
+                </div>
+                <a href="https://github.com/mukilan-d4/mini-ecommerce" class="project-link">View Project</a>
+            </div>
+        </div>
+
+        <div class="project-card fade-in">
+            <img src="C:\Users\mukil\Downloads\screenshots\Screenshot (11).png" alt="Billing System" class="project-img">
+            <div class="project-info">
+                <h3>Tkinter Billing System</h3>
+                <p>Desktop application for managing sales and generating invoices with a user-friendly interface.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Tkinter</span>
+                    <span class="tech-tag">Excel</span>
+                </div>
+                <a href="https://github.com/mukilan-d4/Tkinter-Desktop-Billing-System" class="project-link">View Project</a>
+            </div>
+        </div>
+
+        <!-- Extra 5 Projects -->
+        <div class="project-card fade-in">
+            <img src="C:\Users\mukil\Downloads\screenshots\Screenshot (12).png" alt="Portfolio Website" class="project-img">
+            <div class="project-info">
+                <h3>Whatsapp UI</h3>
+                <p>A responsive front-end clone of the WhatsApp user interface built using HTML, CSS, and Bootstrap. It replicates the chat layout with sidebar contacts, chat windows, message bubbles, and a clean, modern design.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">JavaScript</span>
+                </div>
+                <a href="https://github.com/mukilan-d4/whatsapp" class="project-link">View Project</a>
+            </div>
+        </div>
+
+        <div class="project-card fade-in">
+            <img src="c:\Users\mukil\Downloads\starbuck logoredesign\logo.png" alt="Weather App" class="project-img">
+            <div class="project-info">
+                <h3>Logo Redesign</h3>
+                <p>Redesigned a modern and professional logo using Adobe Illustrator’s Pen Tool, focusing on clean curves, balanced shapes, and scalable vector design. The project highlights creativity, precision, and branding skills.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Adobe Illustrator</span>
+                </div>
+                <a href="https://github.com/mukilan-d4/logodesign" class="project-link">View Project</a>
+            </div>
+        </div>
+
+        <div class="project-card fade-in">
+            <img src="C:\Users\mukil\Downloads\screenshots\Screenshot (13).png" alt="Chat App" class="project-img">
+            <div class="project-info">
+                <h3>Fighters Data Analysis</h3>
+                <p>Performed exploratory data analysis on a fighters dataset using Pandas, Matplotlib, and Seaborn. The project includes data cleaning, statistical insights, and visualizations such as win/loss trends, performance comparisons, and distribution patterns to uncover meaningful insights from the data..</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Pandas</span>
+                    <span class="tech-tag">Matplotlib</span>
+                </div>
+                <a href="https://github.com/mukilan-d4/Fighters-Data-Analysis" class="project-link">View Project</a>
+            </div>
+        </div>
+
+       
+
+    
+    </div>
+</div>
+
+
+    <!-- Contact Page -->
+    <div id="contact" class="page-container">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info fade-in">
+                <h3>Contact Information</h3>
+                <div class="contact-detail">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>mukilan94m@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>9345577989</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Coimbatore, India</p>
+                    </div>
+                </div>
+                
+            </div>
+
+            <div class="contact-form fade-in">
+                <h3>Send Me a Message</h3>
+                <form id="contact-form">
+  <div class="form-group">
+      <label for="name">Your Name</label>
+      <input type="text" name="name" id="name" required>
+  </div>
+  <div class="form-group">
+      <label for="email">Your Email</label>
+      <input type="email" name="email" id="email" required>
+  </div>
+  <div class="form-group">
+      <label for="title">Subject</label>
+      <input type="text" name="title" id="subject"> <!-- fixed -->
+  </div>
+  <div class="form-group">
+      <label for="message">Your Message</label>
+      <textarea name="message" id="message" required></textarea>
+  </div>
+  <button type="submit" class="submit-btn">Send Message</button>
+</form>
+
+
+            </div>
+        </div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+   <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const navItems = document.querySelectorAll('.list ul li');
+    const sections = document.querySelectorAll('.page-container');
+
+    // Nav click → scroll to section
+    navItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const pageId = this.getAttribute('data-page');
+            const targetSection = document.getElementById(pageId);
+
+            // Update active nav item
+            navItems.forEach(navItem => navItem.classList.remove('active'));
+            this.classList.add('active');
+
+            // Smooth scroll to section
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // Highlight nav based on scroll position
+    window.addEventListener('scroll', function() {
+        let current = "";
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            if (pageYOffset >= sectionTop) {
+                current = section.getAttribute("id");
+            }
+        });
+
+        navItems.forEach(item => {
+            item.classList.remove("active");
+            if (item.getAttribute("data-page") === current) {
+                item.classList.add("active");
+            }
+        });
+    });
+
+    // CTA buttons functionality
+    document.querySelector('.cta-btn.primary').addEventListener('click', function() {
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.querySelector('.cta-btn.secondary').addEventListener('click', function() {
+        alert('CV download started!');
+    });
+
+    // Social buttons functionality
+    document.querySelectorAll('.social-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            alert('Social link clicked!');
+        });
+    });
+});
+
+(function() {
+  emailjs.init("z_eH7XlXV9s2OW0mf"); // ✅ your PUBLIC KEY
+})();
+
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  emailjs.sendForm("service_hfx7mm4", "template_2act2zu", this) // ✅ fixed Service ID
+    .then(() => {
+      alert("Message sent successfully!");
+      this.reset();
+    }, (error) => {
+      alert("Failed to send message. Try again later.");
+      console.error(error);
+    });
+});
+
+</script>
+
+</body>
+</html>
